@@ -29,6 +29,7 @@ export const socials = [
     short: 'linkedin',
     href: 'https://www.linkedin.com/in/danylo-vasiur-7a9604324/',
   },
+  { label: 'Are.na', short: 'are.na', href: 'https://www.are.na/danylo-vasiur' },
 ] as const
 
 export const experience = [
