@@ -1,5 +1,5 @@
 .page {
-  padding-block: var(--section-y);
+  padding-block-start: var(--section-y);
   display: grid;
   gap: var(--section-y);
 }

@@ -1,0 +1,112 @@
+.section {
+  padding-block-start: var(--section-y);
+  /* Set lowercase by design, matching Experience; the content itself keeps its proper casing. */
+  text-transform: lowercase;
+}
+
+.heading {
+  text-align: center;
+  margin-block-end: clamp(var(--space-9), 5vw, var(--space-13));
+}
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.row {
+  border-block-start: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-block-end: 1px solid var(--line);
+}
+
+.rowLink {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+  gap: var(--grid-gap);
+  align-items: start;
+  padding-block: clamp(var(--space-6), 2.2vw, var(--space-8));
+  cursor: pointer;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.who {
+  display: grid;
+  gap: var(--space-3);
+  transition: transform var(--dur-base) var(--ease-out-expo);
+}
+
+.title {
+  font-size: clamp(16px, 0.28vw + 15px, 18px);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-heading);
+}
+
+.place {
+  display: grid;
+  gap: 2px;
+  font-weight: var(--fw-light);
+  font-size: var(--fs-label);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-body);
+  color: var(--muted);
+}
+
+.note {
+  font-weight: var(--fw-light);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+.award {
+  font-weight: var(--fw-regular);
+  color: var(--ink);
+}
+
+.year {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: right;
+  font-size: clamp(16px, 0.28vw + 15px, 18px);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.arrow {
+  display: inline-block;
+  font-size: 0.85em;
+  opacity: 0.45;
+  transition:
+    transform var(--dur-base) var(--ease-out-expo),
+    opacity var(--dur-fast) ease;
+}
+
+.rowLink:hover .who,
+.rowLink:focus-visible .who {
+  transform: translateX(4px);
+}
+
+.rowLink:hover .arrow,
+.rowLink:focus-visible .arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 860px) {
+  .rowLink {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .note {
+    grid-column: 1 / -1;
+  }
+}
